@@ -1,0 +1,830 @@
+﻿openapi: 3.0.3
+info:
+  title: My Products API v2.0 (GS1 Denmark UAT)
+  version: v01
+  description: |
+    UAT copy of the GS1 Denmark My Products API as exposed through https://uat-productapi.gs1tradesync.dk.
+    This OpenAPI description is based on network calls captured with Chrome DevTools MCP on 2025-11-03.
+    It documents bearer-token and legacy cookie authentication flows and the catalogue item sync endpoints
+    used by the swagger UI.
+servers:
+  - url: https://uat-productapi.gs1tradesync.dk
+    description: UAT environment
+tags:
+  - name: Account
+    description: Authentication and session endpoints.
+  - name: Recipient Sync
+    description: Recipient (RDP) batch synchronisation endpoints.
+  - name: Source Sync
+    description: Source (SDP) batch synchronisation endpoints.
+  - name: Recipient Catalogue Items
+    description: Recipient item detail endpoints.
+  - name: Source Catalogue Items
+    description: Source item detail endpoints.
+  - name: Recipient Hierarchy
+    description: Hierarchy discovery endpoints for recipient catalogue items.
+paths:
+  /Account/Token:
+    post:
+      tags: [Account]
+      summary: Request a bearer access token
+      description: |
+        Exchange user credentials (and optional company GLN) for a JWT access token. The token must be sent as a
+        `Authorization: Bearer` header on subsequent API calls.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLogin'
+            example:
+              UserEmail: user@example.com
+              Password: P@ssw0rd!
+      responses:
+        '200':
+          description: JWT access token encoded as a JSON string.
+          content:
+            application/json:
+              schema:
+                type: string
+              examples:
+                sampleToken:
+                  summary: Sample JWT
+                  value: "<sample-jwt-token>"
+        '400':
+          description: The login payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: The request is invalid.
+                ModelState:
+                  loginData.UserEmail:
+                    - The UserEmail field is required.
+        '401':
+          description: Invalid credentials.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorString'
+              example: InvalidUsernameOrPassword
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /Account/LogIn:
+    post:
+      tags: [Account]
+      summary: Create a legacy cookie session
+      description: |
+        Legacy authentication flow that returns an `.ASPXAUTH` cookie when single sign-on is enabled. Use this if
+        you prefer cookie-based authentication instead of bearer tokens. Requires the same credentials as the token
+        endpoint.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLogin'
+            example:
+              UserEmail: user@example.com
+              Password: P@ssw0rd!
+      responses:
+        '200':
+          description: Login succeeded and the `.ASPXAUTH` cookie is set.
+        '401':
+          description: Invalid credentials.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorString'
+              example: InvalidUsernameOrPassword
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /Account/SwitchCompany:
+    post:
+      tags: [Account]
+      summary: Switch company for cookie session
+      description: |
+        Switch the active company for an existing cookie-authenticated session. This endpoint is **not** available
+        when authenticating via bearer tokens; call `/Account/Token` with the desired GLN instead.
+      parameters:
+        - name: gln
+          in: query
+          description: GLN of the company to assume within the current session.
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{13}$'
+      responses:
+        '200':
+          description: Company switched and cookie updated.
+        '401':
+          description: Not logged in with cookie authentication.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+        '404':
+          description: The provided company GLN was not found.
+      security:
+        - cookieAuth: []
+  /Account/LogOut:
+    post:
+      tags: [Account]
+      summary: Terminate the current cookie session
+      description: Logs out the current `.ASPXAUTH` session.
+      responses:
+        '200':
+          description: Session terminated.
+        '401':
+          description: No active cookie session.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - cookieAuth: []
+  /RdpCatalogueItemSync/All:
+    post:
+      tags: [Recipient Sync]
+      summary: Page through all recipient catalogue item keys
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RdpSyncRequest'
+            example:
+              BatchSize: 1000
+      responses:
+        '200':
+          description: Page of recipient catalogue item keys.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RdpSyncResponse'
+              example:
+                Items:
+                  - Id: 68ff93a8fc2b3526b2551747
+                    PrivateKey: 5790000500017_00000020241902_208_5712345000007_private
+                    ItemInfo:
+                      GpcCategoryCode: '10005900'
+                      TradeItemUnitDescriptorCode: BASE_UNIT_OR_EACH
+                      Deleted: false
+        '400':
+          description: Invalid filter values (e.g. BatchSize < 1000).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+        '500':
+          description: Internal server error.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+      security:
+        - bearerAuth: []
+  /RdpCatalogueItemSync/Changes:
+    post:
+      tags: [Recipient Sync]
+      summary: Page through recipient item keys changed since a timestamp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RdpSyncChangeRequest'
+            example:
+              BatchSize: 1000
+              Since: 2024-01-01T00:00:00Z
+      responses:
+        '200':
+          description: Page of changed recipient catalogue item keys.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RdpSyncResponse'
+              example:
+                Items:
+                  - Id: 68ff93a8fc2b3526b2551747
+                    PrivateKey: 5790000500017_00000020241902_208_5712345000007_private
+                    ItemInfo:
+                      GpcCategoryCode: '10005900'
+                      TradeItemUnitDescriptorCode: BASE_UNIT_OR_EACH
+                      Deleted: false
+        '400':
+          description: Invalid batch or timestamp.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - bearerAuth: []
+  /SdpCatalogueItemSync/All:
+    post:
+      tags: [Source Sync]
+      summary: Page through all source catalogue item keys
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SdpSyncRequest'
+            example:
+              BatchSize: 1000
+      responses:
+        '200':
+          description: Page of source catalogue item keys.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SdpSyncResponse'
+              example:
+                Items:
+                  - Id: 68ff19edfc2b3526b25512a5
+                    PrivateKey: 5712345000007_05740600992545_208_PublicItemGln_live
+                    ItemInfo:
+                      GpcCategoryCode: '10000201'
+                      TradeItemUnitDescriptorCode: CASE
+                      Deleted: false
+        '400':
+          description: Invalid filter values.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - bearerAuth: []
+  /SdpCatalogueItemSync/Changes:
+    post:
+      tags: [Source Sync]
+      summary: Page through source item keys changed since a timestamp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SdpSyncChangeRequest'
+            example:
+              BatchSize: 1000
+              Since: 2024-01-01T00:00:00Z
+      responses:
+        '200':
+          description: Page of changed source catalogue item keys.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SdpSyncResponse'
+              example:
+                Items:
+                  - Id: 68ff19edfc2b3526b25512a5
+                    PrivateKey: 5712345000007_05740600992545_208_PublicItemGln_live
+                    ItemInfo:
+                      GpcCategoryCode: '10000201'
+                      TradeItemUnitDescriptorCode: CASE
+                      Deleted: false
+        '400':
+          description: Invalid batch or timestamp.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - bearerAuth: []
+  /RdpCatalogueItem/One/{id}:
+    get:
+      tags: [Recipient Catalogue Items]
+      summary: Retrieve a single recipient catalogue item by Id
+      parameters:
+        - name: id
+          in: path
+          description: Catalogue item Id (Mongo ObjectId, 24 hex characters).
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-fA-F0-9]{24}$'
+      responses:
+        '200':
+          description: Full recipient catalogue item envelope.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogueItem'
+              example:
+                TradeItem:
+                  Gtin: '00000020241902'
+                  TradeItemDescriptionModule:
+                    TradeItemDescriptionInformation:
+                      DescriptionShort:
+                        - LanguageCode: da
+                          Value: Granny Smith
+                  BrandOwner:
+                    Gln: '4055006587327'
+                    PartyName: Lidl Danmark
+                CatalogueItemInfo:
+                  Id: 68ff93a8fc2b3526b2551747
+                  DataRecipient: '5712345000007'
+                  Live: true
+                  Published: true
+                  Deleted: false
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+        '404':
+          description: Item not found.
+      security:
+        - bearerAuth: []
+  /RdpCatalogueItem/Many:
+    post:
+      tags: [Recipient Catalogue Items]
+      summary: Retrieve multiple recipient catalogue items by Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetManyRequest'
+            example:
+              Ids:
+                - 68ff93a8fc2b3526b2551747
+      responses:
+        '200':
+          description: Items returned plus list of Ids not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetManyResponse'
+              example:
+                Items:
+                  - CatalogueItemInfo:
+                      Id: 68ff93a8fc2b3526b2551747
+                      DataRecipient: '5712345000007'
+                      Live: true
+                      Deleted: false
+                    TradeItem:
+                      Gtin: '00000020241902'
+                      TradeItemUnitDescriptorCode:
+                        Value: BASE_UNIT_OR_EACH
+                ItemsNotFound: []
+        '400':
+          description: Payload failed validation (e.g. Id not a 24 hex string).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: The request is invalid.
+                ModelState:
+                  request.Ids:
+                    - The field Ids is invalid.
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - bearerAuth: []
+  /RdpCatalogueItemHierarchy/TopLevelItems:
+    post:
+      tags: [Recipient Hierarchy]
+      summary: Resolve top-level keys for a recipient GTIN
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetTopLevelItemsRequest'
+            example:
+              Gtin: '00000020241902'
+              DataRecipient: '5712345000007'
+      responses:
+        '200':
+          description: Top-level catalogue keys for the GTIN.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopLevelItemsResponse'
+              example:
+                TopLevelKeys:
+                  - Id: 68ff93a8fc2b3526b2551747
+                    DataSource: '5790000500017'
+                    Gtin: '00000020241902'
+                    TargetMarket: '208'
+                    DataRecipient: '5712345000007'
+        '400':
+          description: Payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - bearerAuth: []
+  /SdpCatalogueItem/One/{id}:
+    get:
+      tags: [Source Catalogue Items]
+      summary: Retrieve a single source catalogue item by Id
+      parameters:
+        - name: id
+          in: path
+          description: Catalogue item Id (Mongo ObjectId, 24 hex characters).
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-fA-F0-9]{24}$'
+      responses:
+        '200':
+          description: Full source catalogue item envelope.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogueItem'
+              example:
+                TradeItem:
+                  Gtin: '05740600992545'
+                  MarketingInformationModule:
+                    MarketingInformation:
+                      TradeItemMarketingMessage:
+                        - LanguageCode: da
+                          Value: 'Den 8. maj 1886 udviklede apotekeren John S. Pemberton ...'
+                CatalogueItemInfo:
+                  Id: 68ff19edfc2b3526b25512a5
+                  DataSource: '5712345000007'
+                  Live: true
+                  Deleted: false
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+        '404':
+          description: Item not found.
+      security:
+        - bearerAuth: []
+  /SdpCatalogueItem/Many:
+    post:
+      tags: [Source Catalogue Items]
+      summary: Retrieve multiple source catalogue items by Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GetManyRequest'
+            example:
+              Ids:
+                - 68ff19edfc2b3526b25512a5
+      responses:
+        '200':
+          description: Items returned plus Ids not found.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetManyResponse'
+              example:
+                Items:
+                  - CatalogueItemInfo:
+                      Id: 68ff19edfc2b3526b25512a5
+                      DataSource: '5712345000007'
+                      Live: true
+                      Deleted: false
+                    TradeItem:
+                      Gtin: '05740600992545'
+                      MarketingInformationModule:
+                        MarketingInformation:
+                          TradeItemMarketingMessage:
+                            - LanguageCode: da
+                              Value: 'Den 8. maj 1886 udviklede apotekeren John S. Pemberton ...'
+                ItemsNotFound: []
+        '400':
+          description: Payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: Missing or invalid bearer token.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                Message: Authorization has been denied for this request.
+      security:
+        - bearerAuth: []
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: .ASPXAUTH
+  schemas:
+    UserLogin:
+      type: object
+      required: [UserEmail, Password]
+      properties:
+        UserEmail:
+          type: string
+          format: email
+          description: Registered My Products username.
+        Password:
+          type: string
+          description: My Products password (case-sensitive).
+        Gln:
+          type: string
+          description: Optional GLN identifying the company to impersonate.
+          pattern: '^\d{13}$'
+      example:
+        UserEmail: user@example.com
+        Password: secret
+        Gln: '2080862617975'
+    RdpSyncRequest:
+      type: object
+      required: [BatchSize]
+      properties:
+        BatchSize:
+          type: integer
+          format: int32
+          minimum: 1000
+          maximum: 100000
+          description: Number of items to return per page.
+        Offset:
+          type: string
+          description: Pagination cursor returned as `NextOffset`.
+        DataRecipient:
+          type: string
+          description: Optional GLN filter.
+        Gtin:
+          type: string
+          description: Optional 14-digit GTIN filter.
+    RdpSyncChangeRequest:
+      allOf:
+        - $ref: '#/components/schemas/RdpSyncRequest'
+        - type: object
+          required: [Since]
+          properties:
+            Since:
+              type: string
+              format: date-time
+              description: Inclusive UTC timestamp to start change tracking.
+    RdpSyncResponse:
+      type: object
+      properties:
+        NextOffset:
+          type: string
+          description: Opaque cursor for the next page (null when finished).
+        Items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogueItemKey'
+    SdpSyncRequest:
+      type: object
+      required: [BatchSize]
+      properties:
+        BatchSize:
+          type: integer
+          format: int32
+          minimum: 1000
+          maximum: 100000
+        Offset:
+          type: string
+        DataSource:
+          type: string
+          description: Optional GLN filter.
+        Gtin:
+          type: string
+          description: Optional 14-digit GTIN filter.
+    SdpSyncChangeRequest:
+      allOf:
+        - $ref: '#/components/schemas/SdpSyncRequest'
+        - type: object
+          required: [Since]
+          properties:
+            Since:
+              type: string
+              format: date-time
+    SdpSyncResponse:
+      type: object
+      properties:
+        NextOffset:
+          type: string
+        Items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogueItemKey'
+    CatalogueItemKey:
+      type: object
+      properties:
+        Id:
+          type: string
+          description: Internal catalogue item identifier (Mongo ObjectId).
+        PrivateKey:
+          type: string
+          description: Composite private key used in downstream calls.
+        ItemInfo:
+          $ref: '#/components/schemas/ItemInfo'
+    ItemInfo:
+      type: object
+      properties:
+        GpcCategoryCode:
+          type: string
+        TradeItemUnitDescriptorCode:
+          type: string
+        Deleted:
+          type: boolean
+    CatalogueItem:
+      type: object
+      properties:
+        TradeItem:
+          $ref: '#/components/schemas/TradeItem'
+        CatalogueItemInfo:
+          $ref: '#/components/schemas/CatalogueItemInfo'
+    TradeItem:
+      type: object
+      description: Full GDSN trade item structure as returned by the API. Contains numerous nested modules.
+      properties:
+        Gtin:
+          type: string
+        TradeItemDescriptionModule:
+          type: object
+          additionalProperties: true
+        MarketingInformationModule:
+          type: object
+          additionalProperties: true
+        BrandOwner:
+          type: object
+          properties:
+            Gln:
+              type: string
+            PartyName:
+              type: string
+        TradeItemUnitDescriptorCode:
+          type: object
+          additionalProperties: true
+      additionalProperties: true
+    CatalogueItemInfo:
+      type: object
+      properties:
+        Id:
+          type: string
+        DataRecipient:
+          type: string
+        DataSource:
+          type: string
+        Live:
+          type: boolean
+        Published:
+          type: boolean
+        IsPublic:
+          type: boolean
+        Receivers:
+          type: array
+          items:
+            type: string
+        LastUpdatedDateTime:
+          type: string
+          format: date-time
+        Deleted:
+          type: boolean
+      additionalProperties: true
+    GetManyRequest:
+      type: object
+      required: [Ids]
+      properties:
+        Ids:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            pattern: '^[a-fA-F0-9]{24}$'
+    GetManyResponse:
+      type: object
+      properties:
+        Items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CatalogueItem'
+        ItemsNotFound:
+          type: array
+          items:
+            type: string
+            description: Ids that were not found (added behaviour, replaces generic 404).
+    GetTopLevelItemsRequest:
+      type: object
+      required: [Gtin]
+      properties:
+        Gtin:
+          type: string
+        DataSource:
+          type: string
+        DataRecipient:
+          type: string
+        TargetMarket:
+          type: string
+    TopLevelItemsResponse:
+      type: object
+      properties:
+        TopLevelKeys:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopLevelKey'
+    TopLevelKey:
+      type: object
+      properties:
+        Id:
+          type: string
+        DataSource:
+          type: string
+        Gtin:
+          type: string
+        TargetMarket:
+          type: string
+        DataRecipient:
+          type: string
+    ErrorResponse:
+      type: object
+      properties:
+        Message:
+          type: string
+        ModelState:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              type: string
+        ExceptionMessage:
+          type: string
+        ExceptionType:
+          type: string
+        StackTrace:
+          type: string
+      additionalProperties: true
+    ErrorString:
+      type: string

@@ -1,0 +1,247 @@
+﻿{
+    "TradeItem":  {
+                      "IsBrandBankPublication":  false,
+                      "TargetSector":  [
+                                           "FMCG"
+                                       ],
+                      "DangerousSubstanceInformationModule":  {
+                                                                  "DangerousSubstanceInformation":  [
+                                                                                                        {
+                                                                                                            "DangerousSubstanceProperties":  [
+                                                                                                                                                 {
+                                                                                                                                                     "IsDangerousSubstance":  "FALSE"
+                                                                                                                                                 }
+                                                                                                                                             ]
+                                                                                                        }
+                                                                                                    ]
+                                                              },
+                      "DeliveryPurchasingInformationModule":  {
+                                                                  "DeliveryPurchasingInformation":  {
+                                                                                                        "FirstShipDateTime":  "2025-04-14T00:00:00+02:00",
+                                                                                                        "StartAvailabilityDateTime":  "2025-04-14T00:00:00+02:00"
+                                                                                                    }
+                                                              },
+                      "DutyFeeTaxInformationModule":  {
+                                                          "DutyFeeTaxInformation":  [
+                                                                                        {
+                                                                                            "DutyFeeTaxAgencyCode":  {
+                                                                                                                         "Value":  "245"
+                                                                                                                     },
+                                                                                            "DutyFeeTaxTypeCode":  "VAT"
+                                                                                        }
+                                                                                    ]
+                                                      },
+                      "NonGTINLogisticsUnitInformationModule":  {
+                                                                    "NonGTINLogisticsUnitInformation":  {
+                                                                                                            "Depth":  {
+                                                                                                                          "MeasurementUnitCode":  "MMT",
+                                                                                                                          "Value":  1200
+                                                                                                                      },
+                                                                                                            "Height":  {
+                                                                                                                           "MeasurementUnitCode":  "MMT",
+                                                                                                                           "Value":  1357
+                                                                                                                       },
+                                                                                                            "Width":  {
+                                                                                                                          "MeasurementUnitCode":  "MMT",
+                                                                                                                          "Value":  800
+                                                                                                                      },
+                                                                                                            "GrossWeight":  {
+                                                                                                                                "MeasurementUnitCode":  "GRM",
+                                                                                                                                "Value":  593420
+                                                                                                                            }
+                                                                                                        }
+                                                                },
+                      "PackagingInformationModule":  {
+                                                         "Packaging":  [
+                                                                           {
+                                                                               "PackagingTypeCode":  {
+                                                                                                         "Value":  "PU"
+                                                                                                     },
+                                                                               "PlatformTermsAndConditionsCode":  {
+                                                                                                                      "Value":  "3"
+                                                                                                                  },
+                                                                               "PlatformTypeCode":  {
+                                                                                                        "Value":  "11"
+                                                                                                    }
+                                                                           }
+                                                                       ]
+                                                     },
+                      "PackagingMarkingModule":  {
+                                                     "PackagingMarking":  {
+                                                                              "IsPackagingMarkedReturnable":  false
+                                                                          }
+                                                 },
+                      "TradeItemDataCarrierAndIdentificationModule":  {
+                                                                          "DataCarrier":  [
+                                                                                              {
+                                                                                                  "DataCarrierTypeCode":  {
+                                                                                                                              "Value":  "EAN_13"
+                                                                                                                          }
+                                                                                              }
+                                                                                          ]
+                                                                      },
+                      "TradeItemDescriptionModule":  {
+                                                         "TradeItemDescriptionInformation":  {
+                                                                                                 "DescriptionShort":  [
+                                                                                                                          {
+                                                                                                                              "LanguageCode":  "da",
+                                                                                                                              "Value":  "Kildevand"
+                                                                                                                          }
+                                                                                                                      ],
+                                                                                                 "FunctionalName":  [
+                                                                                                                        {
+                                                                                                                            "LanguageCode":  "da",
+                                                                                                                            "Value":  "Folkets kildevand med blid brus"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                 "RegulatedProductName":  [
+                                                                                                                              {
+                                                                                                                                  "LanguageCode":  "da",
+                                                                                                                                  "Value":  "Kildevand"
+                                                                                                                              }
+                                                                                                                          ],
+                                                                                                 "BrandNameInformation":  {
+                                                                                                                              "BrandName":  "Harboe"
+                                                                                                                          }
+                                                                                             }
+                                                     },
+                      "TradeItemHandlingModule":  {
+                                                      "TradeItemHandlingInformation":  {
+                                                                                           "TradeItemStacking":  [
+                                                                                                                     {
+                                                                                                                         "StackingFactor":  3
+                                                                                                                     }
+                                                                                                                 ]
+                                                                                       }
+                                                  },
+                      "TradeItemHierarchyModule":  {
+                                                       "TradeItemHierarchy":  {
+                                                                                  "QuantityOfLayersPerPallet":  1,
+                                                                                  "QuantityOfTradeItemsPerPallet":  4
+                                                                              }
+                                                   },
+                      "TradeItemMeasurementsModule":  {
+                                                          "TradeItemMeasurements":  {
+                                                                                        "Depth":  {
+                                                                                                      "MeasurementUnitCode":  "MMT",
+                                                                                                      "Value":  600
+                                                                                                  },
+                                                                                        "Height":  {
+                                                                                                       "MeasurementUnitCode":  "MMT",
+                                                                                                       "Value":  1213
+                                                                                                   },
+                                                                                        "Width":  {
+                                                                                                      "MeasurementUnitCode":  "MMT",
+                                                                                                      "Value":  400
+                                                                                                  },
+                                                                                        "TradeItemWeight":  {
+                                                                                                                "GrossWeight":  {
+                                                                                                                                    "MeasurementUnitCode":  "GRM",
+                                                                                                                                    "Value":  142380
+                                                                                                                                }
+                                                                                                            }
+                                                                                    }
+                                                      },
+                      "TradeItemTemperatureInformationModule":  {
+                                                                    "TradeItemTemperatureInformation":  [
+                                                                                                            {
+                                                                                                                "MaximumTemperature":  {
+                                                                                                                                           "TemperatureMeasurementUnitCode":  "CEL",
+                                                                                                                                           "Value":  25
+                                                                                                                                       },
+                                                                                                                "MinimumTemperature":  {
+                                                                                                                                           "TemperatureMeasurementUnitCode":  "CEL",
+                                                                                                                                           "Value":  5
+                                                                                                                                       },
+                                                                                                                "TemperatureQualifierCode":  {
+                                                                                                                                                 "Value":  "STORAGE_HANDLING"
+                                                                                                                                             }
+                                                                                                            }
+                                                                                                        ]
+                                                                },
+                      "VariableTradeItemInformationModule":  {
+                                                                 "VariableTradeItemInformation":  {
+                                                                                                      "IsTradeItemAVariableUnit":  false
+                                                                                                  }
+                                                             },
+                      "IsTradeItemABaseUnit":  false,
+                      "IsTradeItemAConsumerUnit":  false,
+                      "IsTradeItemADespatchUnit":  true,
+                      "IsTradeItemAnInvoiceUnit":  true,
+                      "IsTradeItemAnOrderableUnit":  true,
+                      "PreliminaryItemStatusCode":  {
+                                                        "Value":  "FINAL"
+                                                    },
+                      "TradeItemUnitDescriptorCode":  {
+                                                          "Value":  "CASE"
+                                                      },
+                      "InformationProviderOfTradeItem":  {
+                                                             "Gln":  "5712345000007",
+                                                             "PartyName":  "GPT GS1 DK"
+                                                         },
+                      "DisplayUnitInformation":  {
+                                                     "HasDisplayReadyPackaging":  "FALSE"
+                                                 },
+                      "GdsnTradeItemClassification":  {
+                                                          "GpcSegmentCode":  "50000000",
+                                                          "GpcClassCode":  "50202300",
+                                                          "GpcFamilyCode":  "50200000",
+                                                          "GpcCategoryCode":  "10000201",
+                                                          "GpcCategoryName":  "Smagssatte drikke – drikkeklare"
+                                                      },
+                      "NextLowerLevelTradeItemInformation":  {
+                                                                 "QuantityOfChildren":  1,
+                                                                 "TotalQuantityOfNextLowerLevelTradeItem":  45,
+                                                                 "ChildTradeItem":  [
+                                                                                        {
+                                                                                            "QuantityOfNextLowerLevelTradeItem":  45,
+                                                                                            "Gtin":  "05711018038606"
+                                                                                        }
+                                                                                    ]
+                                                             },
+                      "TargetMarket":  {
+                                           "TargetMarketCountryCode":  {
+                                                                           "Value":  "208"
+                                                                       }
+                                       },
+                      "TradeItemContactInformation":  [
+                                                          {
+                                                              "ContactTypeCode":  {
+                                                                                      "Value":  "CXC"
+                                                                                  },
+                                                              "TargetMarketCommunicationChannel":  [
+                                                                                                       {
+                                                                                                           "CommunicationChannel":  [
+                                                                                                                                        {
+                                                                                                                                            "CommunicationChannelCode":  {
+                                                                                                                                                                             "Value":  "WEBSITE"
+                                                                                                                                                                         },
+                                                                                                                                            "CommunicationValue":  "www.harboe.com"
+                                                                                                                                        }
+                                                                                                                                    ]
+                                                                                                       }
+                                                                                                   ]
+                                                          }
+                                                      ],
+                      "TradeItemSynchronisationDates":  {
+                                                            "LastChangeDateTime":  "2025-10-27T07:15:36+00:00",
+                                                            "EffectiveDateTime":  "2020-12-28T00:00:00+01:00",
+                                                            "PublicationDateTime":  "2025-02-25T00:00:00+01:00"
+                                                        },
+                      "Gtin":  "05711018038613",
+                      "AdditionalTradeItemIdentification":  [
+                                                                {
+                                                                    "AdditionalTradeItemIdentificationTypeCode":  "SUPPLIER_ASSIGNED",
+                                                                    "Value":  "62370004"
+                                                                }
+                                                            ]
+                  },
+    "CatalogueItemInfo":  {
+                              "Id":  "68ff1c27fc2b3526b25512bd",
+                              "Live":  true,
+                              "Published":  true,
+                              "IsPublic":  true,
+                              "LastUpdatedDateTime":  "2025-11-03T23:27:09.132Z",
+                              "Deleted":  false
+                          }
+}

@@ -1,0 +1,730 @@
+﻿{
+    "TradeItem":  {
+                      "IsBrandBankPublication":  false,
+                      "TargetSector":  [
+                                           "FMCG"
+                                       ],
+                      "DeliveryPurchasingInformationModule":  {
+                                                                  "DeliveryPurchasingInformation":  {
+                                                                                                        "StartAvailabilityDateTime":  "2013-12-03T16:48:00+01:00"
+                                                                                                    }
+                                                              },
+                      "DutyFeeTaxInformationModule":  {
+                                                          "DutyFeeTaxInformation":  [
+                                                                                        {
+                                                                                            "DutyFeeTaxAgencyCode":  {
+                                                                                                                         "Value":  "245"
+                                                                                                                     },
+                                                                                            "DutyFeeTaxTypeCode":  "VAT",
+                                                                                            "DutyFeeTax":  [
+                                                                                                               {
+                                                                                                                   "DutyFeeTaxCategoryCode":  {
+                                                                                                                                                  "Value":  "STANDARD"
+                                                                                                                                              }
+                                                                                                               }
+                                                                                                           ]
+                                                                                        }
+                                                                                    ]
+                                                      },
+                      "MarketingInformationModule":  {
+                                                         "MarketingInformation":  {
+                                                                                      "TradeItemMarketingMessage":  [
+                                                                                                                        {
+                                                                                                                            "LanguageCode":  "da",
+                                                                                                                            "Value":  "Den 8. maj 1886 udviklede apotekeren John S. Pemberton opskriften på Coca-Cola i Atlanta, USA, hvor Coca-Cola sirup blev blandet op med kulsyreholdig vand. Det var starten på en succeshistorie for Coca-Colas fantastiske og helt unikke smag. I dag nydes Coca-Cola af mennesker over hele verden. Coca-Cola Original Taste har den fantastiske, originale colasmag og er en dejlig forfriskende sodavand. Den smager så godt, du vil tænke på Coca-Cola Original Taste hver gang du tænker på sodavand. Intet kan sammenlignes med den originale Coca-Cola Original Taste, og kun her får du den originale Coca-Cola-smag. Coca-Cola Original taste kan nydes i alle situationer.\n\nDrik den sammen med vennerne, foran fjernsynet, når du er på farten eller til et måltid. Server din Coca-Cola iskold i et glas med isterninger og gerne med en skive citron for den bedste smagsoplevelse. Produceret i Danmark siden 1936."
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                  }
+                                                     },
+                      "NonGTINLogisticsUnitInformationModule":  {
+                                                                    "NonGTINLogisticsUnitInformation":  {
+                                                                                                            "Depth":  {
+                                                                                                                          "MeasurementUnitCode":  "MMT",
+                                                                                                                          "Value":  1200
+                                                                                                                      },
+                                                                                                            "Height":  {
+                                                                                                                           "MeasurementUnitCode":  "MMT",
+                                                                                                                           "Value":  1320
+                                                                                                                       },
+                                                                                                            "Width":  {
+                                                                                                                          "MeasurementUnitCode":  "MMT",
+                                                                                                                          "Value":  800
+                                                                                                                      },
+                                                                                                            "GrossWeight":  {
+                                                                                                                                "MeasurementUnitCode":  "GRM",
+                                                                                                                                "Value":  805000
+                                                                                                                            },
+                                                                                                            "LogisticsUnitStackingFactor":  1
+                                                                                                        }
+                                                                },
+                      "PackagingInformationModule":  {
+                                                         "Packaging":  [
+                                                                           {
+                                                                               "PackagingTypeCode":  {
+                                                                                                         "Value":  "PU"
+                                                                                                     },
+                                                                               "PlatformTermsAndConditionsCode":  {
+                                                                                                                      "Value":  "3"
+                                                                                                                  },
+                                                                               "PlatformTypeCode":  {
+                                                                                                        "Value":  "11"
+                                                                                                    }
+                                                                           }
+                                                                       ]
+                                                     },
+                      "PackagingMarkingModule":  {
+                                                     "PackagingMarking":  {
+                                                                              "IsPackagingMarkedReturnable":  false
+                                                                          }
+                                                 },
+                      "PlaceOfItemActivityModule":  {
+                                                        "PlaceOfProductActivity":  {
+                                                                                       "CountryOfOrigin":  [
+                                                                                                               {
+                                                                                                                   "CountryCode":  {
+                                                                                                                                       "Value":  "208"
+                                                                                                                                   }
+                                                                                                               }
+                                                                                                           ]
+                                                                                   }
+                                                    },
+                      "ReferencedFileDetailInformationModule":  {
+                                                                    "ReferencedFileHeader":  [
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGB"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1029,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  3583682
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204535,
+                                                                                                     "MimeType":  "image/jpeg",
+                                                                                                     "MediaItemId":  204535,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Jpeg",
+                                                                                                     "FileName":  "05740600992767_C1N1.jpg",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111478/05740600992767_C1N1.jpg",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1029,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  6068593
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204536,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204536,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767_C1N1.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111511/05740600992767_C1N1.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGB"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1558,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  4769722
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204537,
+                                                                                                     "MimeType":  "image/jpeg",
+                                                                                                     "MediaItemId":  204537,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Jpeg",
+                                                                                                     "FileName":  "05740600992767_C1C1.jpg",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111320/05740600992767_C1C1.jpg",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1558,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  8503360
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204538,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204538,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767_C1C1.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111347/05740600992767_C1C1.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGB"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1833,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  4719335
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204539,
+                                                                                                     "MimeType":  "image/jpeg",
+                                                                                                     "MediaItemId":  204539,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Jpeg",
+                                                                                                     "FileName":  "05740600992767_C1L1.jpg",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111398/05740600992767_C1L1.jpg",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1833,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  8354018
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204540,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204540,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767_C1L1.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111427/05740600992767_C1L1.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGB"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1818,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  4726460
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204541,
+                                                                                                     "MimeType":  "image/jpeg",
+                                                                                                     "MediaItemId":  204541,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Jpeg",
+                                                                                                     "FileName":  "05740600992767_C1R1.jpg",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111541/05740600992767_C1R1.jpg",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  1818,
+                                                                                                                                  "FilePixelWidth":  3500,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "300 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  8249608
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204542,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204542,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PRODUCT_IMAGE"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767_C1R1.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111563/05740600992767_C1R1.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  294,
+                                                                                                                                  "FilePixelWidth":  1000,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "75 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  181614
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204543,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204543,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PLANOGRAM"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767.1.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111286/05740600992767.1.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  446,
+                                                                                                                                  "FilePixelWidth":  1000,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "75 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  271154
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204544,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204544,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PLANOGRAM"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767.2.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111596/05740600992767.2.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileAspectRatio":  "3:2",
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  667,
+                                                                                                                                  "FilePixelWidth":  1000,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "96 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  330175
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204545,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204545,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PLANOGRAM"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767.3.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111619/05740600992767.3.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  294,
+                                                                                                                                  "FilePixelWidth":  1000,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "75 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  181614
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204546,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204546,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PLANOGRAM"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767T.1.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111206/05740600992767T.1.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  446,
+                                                                                                                                  "FilePixelWidth":  1000,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "75 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  271154
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204547,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204547,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PLANOGRAM"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767T.2.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111221/05740600992767T.2.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 },
+                                                                                                 {
+                                                                                                     "MediaQualificationStatus":  "Invalid",
+                                                                                                     "MediaSourceGln":  "5712345000007",
+                                                                                                     "ReferencedFileDetail":  {
+                                                                                                                                  "FileAspectRatio":  "3:2",
+                                                                                                                                  "FileColourSchemeCode":  {
+                                                                                                                                                               "Value":  "RGBA"
+                                                                                                                                                           },
+                                                                                                                                  "FilePixelHeight":  667,
+                                                                                                                                  "FilePixelWidth":  1000,
+                                                                                                                                  "FileResolutionDescription":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "LanguageCode":  "en",
+                                                                                                                                                                        "Value":  "96 PPI"
+                                                                                                                                                                    }
+                                                                                                                                                                ],
+                                                                                                                                  "FileSize":  [
+                                                                                                                                                   {
+                                                                                                                                                       "MeasurementUnitCode":  "AD",
+                                                                                                                                                       "Value":  330175
+                                                                                                                                                   }
+                                                                                                                                               ]
+                                                                                                                              },
+                                                                                                     "Id":  204548,
+                                                                                                     "MimeType":  "image/png",
+                                                                                                     "MediaItemId":  204548,
+                                                                                                     "ReferencedFileTypeCode":  {
+                                                                                                                                    "Value":  "PLANOGRAM"
+                                                                                                                                },
+                                                                                                     "FileFormatName":  "Png",
+                                                                                                     "FileName":  "05740600992767T.3.png",
+                                                                                                     "UniformResourceIdentifier":  "https://gdsnprodwebstorage.blob.core.windows.net/gdsnprodwebfileblob/5712345000007/05740600992767/208/Media/111249/05740600992767T.3.png",
+                                                                                                     "IsPrimaryFile":  "FALSE"
+                                                                                                 }
+                                                                                             ]
+                                                                },
+                      "TradeItemDataCarrierAndIdentificationModule":  {
+                                                                          "DataCarrier":  [
+                                                                                              {
+                                                                                                  "DataCarrierTypeCode":  {
+                                                                                                                              "Value":  "EAN_13"
+                                                                                                                          }
+                                                                                              }
+                                                                                          ]
+                                                                      },
+                      "TradeItemDescriptionModule":  {
+                                                         "TradeItemDescriptionInformation":  {
+                                                                                                 "DescriptionShort":  [
+                                                                                                                          {
+                                                                                                                              "LanguageCode":  "da",
+                                                                                                                              "Value":  "Classic"
+                                                                                                                          }
+                                                                                                                      ],
+                                                                                                 "FunctionalName":  [
+                                                                                                                        {
+                                                                                                                            "LanguageCode":  "da",
+                                                                                                                            "Value":  "Læskedrik"
+                                                                                                                        }
+                                                                                                                    ],
+                                                                                                 "RegulatedProductName":  [
+                                                                                                                              {
+                                                                                                                                  "LanguageCode":  "da",
+                                                                                                                                  "Value":  "Læskedrik"
+                                                                                                                              }
+                                                                                                                          ],
+                                                                                                 "BrandNameInformation":  {
+                                                                                                                              "BrandName":  "Coca-Cola"
+                                                                                                                          }
+                                                                                             }
+                                                     },
+                      "TradeItemHandlingModule":  {
+                                                      "TradeItemHandlingInformation":  {
+                                                                                           "TradeItemStacking":  [
+                                                                                                                     {
+                                                                                                                         "StackingFactor":  10
+                                                                                                                     }
+                                                                                                                 ]
+                                                                                       }
+                                                  },
+                      "TradeItemHierarchyModule":  {
+                                                       "TradeItemHierarchy":  {
+                                                                                  "QuantityOfLayersPerPallet":  10,
+                                                                                  "QuantityOfTradeItemsPerPallet":  90
+                                                                              }
+                                                   },
+                      "TradeItemMeasurementsModule":  {
+                                                          "TradeItemMeasurements":  {
+                                                                                        "Depth":  {
+                                                                                                      "MeasurementUnitCode":  "MMT",
+                                                                                                      "Value":  405
+                                                                                                  },
+                                                                                        "Height":  {
+                                                                                                       "MeasurementUnitCode":  "MMT",
+                                                                                                       "Value":  117
+                                                                                                   },
+                                                                                        "NetContent":  [
+                                                                                                           {
+                                                                                                               "MeasurementUnitCode":  "H87",
+                                                                                                               "Value":  24
+                                                                                                           }
+                                                                                                       ],
+                                                                                        "TradeItemCompositionDepth":  {
+                                                                                                                          "MeasurementUnitCode":  "H87",
+                                                                                                                          "Value":  2
+                                                                                                                      },
+                                                                                        "TradeItemCompositionWidth":  {
+                                                                                                                          "MeasurementUnitCode":  "H87",
+                                                                                                                          "Value":  2
+                                                                                                                      },
+                                                                                        "Width":  {
+                                                                                                      "MeasurementUnitCode":  "MMT",
+                                                                                                      "Value":  270
+                                                                                                  },
+                                                                                        "TradeItemWeight":  {
+                                                                                                                "GrossWeight":  {
+                                                                                                                                    "MeasurementUnitCode":  "GRM",
+                                                                                                                                    "Value":  8708
+                                                                                                                                },
+                                                                                                                "NetWeight":  {
+                                                                                                                                  "MeasurementUnitCode":  "GRM",
+                                                                                                                                  "Value":  7920
+                                                                                                                              }
+                                                                                                            }
+                                                                                    }
+                                                      },
+                      "TradeItemSizeModule":  {
+                                                  "NonPackagedSizeDimension":  [
+                                                                                   {
+                                                                                       "DescriptiveSizeDimension":  [
+                                                                                                                        {
+                                                                                                                            "LanguageCode":  "da",
+                                                                                                                            "Value":  "24X33 cl Dåse"
+                                                                                                                        }
+                                                                                                                    ]
+                                                                                   }
+                                                                               ]
+                                              },
+                      "VariableTradeItemInformationModule":  {
+                                                                 "VariableTradeItemInformation":  {
+                                                                                                      "IsTradeItemAVariableUnit":  false
+                                                                                                  }
+                                                             },
+                      "IsTradeItemABaseUnit":  false,
+                      "IsTradeItemAConsumerUnit":  true,
+                      "IsTradeItemADespatchUnit":  true,
+                      "IsTradeItemAnInvoiceUnit":  true,
+                      "IsTradeItemAnOrderableUnit":  true,
+                      "TradeItemUnitDescriptorCode":  {
+                                                          "Value":  "CASE"
+                                                      },
+                      "InformationProviderOfTradeItem":  {
+                                                             "Gln":  "5712345000007",
+                                                             "PartyName":  "GPT GS1 DK"
+                                                         },
+                      "ManufacturerOfTradeItem":  [
+                                                      {
+                                                          "Gln":  "5712345000007",
+                                                          "PartyName":  "Carlsberg Danmark"
+                                                      }
+                                                  ],
+                      "DisplayUnitInformation":  {
+                                                     "HasDisplayReadyPackaging":  "TRUE",
+                                                     "IsTradeItemADisplayUnit":  "NOT_APPLICABLE"
+                                                 },
+                      "GdsnTradeItemClassification":  {
+                                                          "GpcSegmentCode":  "50000000",
+                                                          "GpcClassCode":  "50202300",
+                                                          "GpcFamilyCode":  "50200000",
+                                                          "GpcCategoryCode":  "10000201",
+                                                          "GpcCategoryName":  "Smagssatte drikke – drikkeklare"
+                                                      },
+                      "NextLowerLevelTradeItemInformation":  {
+                                                                 "QuantityOfChildren":  1,
+                                                                 "TotalQuantityOfNextLowerLevelTradeItem":  4,
+                                                                 "ChildTradeItem":  [
+                                                                                        {
+                                                                                            "QuantityOfNextLowerLevelTradeItem":  4,
+                                                                                            "Gtin":  "05740700992612"
+                                                                                        }
+                                                                                    ]
+                                                             },
+                      "TargetMarket":  {
+                                           "TargetMarketCountryCode":  {
+                                                                           "Value":  "208"
+                                                                       }
+                                       },
+                      "TradeItemSynchronisationDates":  {
+                                                            "LastChangeDateTime":  "2025-10-27T07:05:43+00:00",
+                                                            "EffectiveDateTime":  "2013-12-03T00:00:00+01:00",
+                                                            "PublicationDateTime":  "2013-12-18T00:00:00+01:00"
+                                                        },
+                      "Gtin":  "05740600992767",
+                      "AdditionalTradeItemIdentification":  [
+                                                                {
+                                                                    "AdditionalTradeItemIdentificationTypeCode":  "SUPPLIER_ASSIGNED",
+                                                                    "Value":  "64550"
+                                                                }
+                                                            ]
+                  },
+    "CatalogueItemInfo":  {
+                              "Id":  "68ff19eefc2b3526b25512a6",
+                              "Live":  true,
+                              "Published":  false,
+                              "IsPublic":  true,
+                              "LastUpdatedDateTime":  "2025-11-03T16:26:23.066Z",
+                              "Deleted":  false
+                          }
+}
